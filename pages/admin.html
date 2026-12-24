@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base href="../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản trị người dùng và lịch sử xử lý ảnh trên Scan Image.">
+  <title>Quản trị · Scan Image</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="core/components/header/header.css">
+  <link rel="stylesheet" href="core/components/footer/footer.css">
+  <link rel="stylesheet" href="core/components/button/button.css">
+  <link rel="stylesheet" href="core/components/lightbox/lightbox.css">
+  <link rel="stylesheet" href="core/notification/notification.css">
+  <link rel="stylesheet" href="pages/pages.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <div id="header-root"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Khu vực quản trị
+          </span>
+          <h1>Quản lý hệ thống</h1>
+          <p>
+            Theo dõi hoạt động xử lý ảnh, quản lý quyền truy cập và trạng thái của từng tài khoản.
+          </p>
+        </div>
+
+        <div class="page-actions">
+          <a class="btn btn--primary" href="index.html#tai-anh">Xử lý ảnh</a>
+          <button type="button" class="btn btn--ghost" id="admin-refresh">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Làm mới
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="admin-title">
+      <div class="container">
+        <h2 id="admin-title" class="visually-hidden">Bảng quản trị</h2>
+
+        <div class="stats-grid" id="admin-stats" aria-busy="true">
+          <article class="stat-card stat-card--accent">
+            <span class="stat-card__label">Tổng người dùng</span>
+            <strong class="stat-card__value" data-stat="totalUsers">—</strong>
+            <span class="stat-card__hint" data-stat="activeUsers">—</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Ảnh đã xử lý</span>
+            <strong class="stat-card__value" data-stat="totalProcessedImages">—</strong>
+            <span class="stat-card__hint">Toàn bộ lịch sử hệ thống</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Xử lý hôm nay</span>
+            <strong class="stat-card__value" data-stat="processedToday">—</strong>
+            <span class="stat-card__hint">Tính từ 00:00 hôm nay</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Trạng thái dịch vụ</span>
+            <strong class="stat-card__value" id="admin-health-value">—</strong>
+            <span class="stat-card__hint">Kết nối Spring Boot</span>
+          </article>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel__header">
+            <div class="tab-list" role="tablist" aria-label="Chọn bảng quản trị">
+              <button type="button" class="tab-button is-active" role="tab" aria-selected="true" data-tab="users">
+                Người dùng
+              </button>
+              <button type="button" class="tab-button" role="tab" aria-selected="false" data-tab="history">
+                Lịch sử xử lý
+              </button>
+            </div>
+
+            <div class="search-field" id="admin-search-wrap">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="admin-search"
+                placeholder="Tìm theo tên hoặc email"
+                aria-label="Tìm người dùng theo tên hoặc email"
+              >
+            </div>
+          </div>
+
+          <div class="admin-toolbar">
+            <p id="admin-summary" aria-live="polite">Đang tải dữ liệu...</p>
+          </div>
+
+          <div id="admin-users-panel" role="tabpanel" aria-label="Người dùng">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Người dùng</th>
+                    <th scope="col">Vai trò</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Ngày tạo</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-body">
+                  <tr><td colspan="5" class="table-empty">Đang tải người dùng...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <nav class="pagination" id="admin-users-pagination" aria-label="Phân trang người dùng" hidden>
+              <button type="button" id="admin-users-prev">← Trang trước</button>
+              <span id="admin-users-page-label">Trang 1 / 1</span>
+              <button type="button" id="admin-users-next">Trang sau →</button>
+            </nav>
+          </div>
+
+          <div id="admin-history-panel" role="tabpanel" aria-label="Lịch sử xử lý" hidden>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ảnh</th>
+                    <th scope="col">Người xử lý</th>
+                    <th scope="col">Tệp gốc</th>
+                    <th scope="col">Kích thước</th>
+                    <th scope="col">Thời gian</th>
+                    <th scope="col">Ngày tạo</th>
+                    <th scope="col">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-history-body">
+                  <tr><td colspan="7" class="table-empty">Đang tải lịch sử...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <nav class="pagination" id="admin-history-pagination" aria-label="Phân trang lịch sử" hidden>
+              <button type="button" id="admin-history-prev">← Trang trước</button>
+              <span id="admin-history-page-label">Trang 1 / 1</span>
+              <button type="button" id="admin-history-next">Trang sau →</button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="lightbox-root"></div>
+  <div id="notification-root" class="notification-region" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="pages/admin.js"></script>
+</body>
+</html>

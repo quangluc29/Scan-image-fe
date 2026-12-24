@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand" href="#trang-chu" aria-label="Scan Image - Về trang chủ">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M6 3h9l4 4v14H6V3Zm9 0v5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9 12h6M9 16h6M9 8h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__name">Scan<span>Image</span></span>
+      </a>
+      <p>
+        Công cụ tự động cải thiện ảnh tài liệu scan bằng khử nhiễu NLM, làm phẳng nền,
+        CLAHE trên LAB và làm sắc nét theo cạnh, giúp tài liệu rõ ràng và dễ đọc hơn.
+      </p>
+      <span class="badge badge--primary">Python · Spring Boot · MySQL</span>
+    </div>
+
+    <nav class="site-footer__column" aria-label="Liên kết chân trang">
+      <h3>Điều hướng</h3>
+      <ul>
+        <li><a href="index.html#trang-chu">Trang chủ</a></li>
+        <li><a href="index.html#tai-anh">Tải ảnh</a></li>
+        <li><a href="index.html#quy-trinh">Quy trình xử lý</a></li>
+        <li><a href="pages/history.html">Lịch sử cá nhân</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__column">
+      <h3>Quy trình</h3>
+      <ul class="site-footer__steps">
+        <li><span>01</span> Khử nhiễu NLM</li>
+        <li><span>02</span> Làm phẳng nền</li>
+        <li><span>03</span> CLAHE (LAB)</li>
+        <li><span>04</span> Sắc nét theo cạnh</li>
+      </ul>
+    </div>
+
+    <div class="site-footer__column">
+      <h3>Định dạng hỗ trợ</h3>
+      <p class="site-footer__text">JPG, JPEG và PNG với dung lượng tối đa 10 MB cho mỗi ảnh tài liệu.</p>
+      <a class="site-footer__link" href="index.html#tai-anh">Bắt đầu xử lý ảnh</a>
+    </div>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>© <span id="footer-year">2026</span> Scan Image. Dự án xử lý ảnh tài liệu số.</p>
+    <p>Frontend HTML · CSS · JavaScript thuần</p>
+  </div>
+</footer>

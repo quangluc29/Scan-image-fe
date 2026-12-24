@@ -1,0 +1,49 @@
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="Scan Image - Về trang chủ">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M6 3h9l4 4v14H6V3Zm9 0v5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M9 12h6M9 16h6M9 8h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__name">Scan<span>Image</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+      <a class="site-nav__link" href="index.html#trang-chu" data-section="trang-chu">Trang chủ</a>
+      <a class="site-nav__link" href="index.html#tai-anh" data-section="tai-anh">Tải ảnh</a>
+      <a class="site-nav__link" href="index.html#quy-trinh" data-section="quy-trinh">Quy trình</a>
+      <a class="site-nav__link" href="index.html#ket-qua" data-section="ket-qua">Kết quả</a>
+      <a class="site-nav__link" href="pages/history.html" data-page="history">Lịch sử</a>
+      <a class="site-nav__link" href="pages/profile.html" data-page="profile">Hồ sơ</a>
+      <a class="site-nav__link" href="pages/admin.html" data-page="admin" data-admin-only hidden>Quản trị</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button type="button" class="connection-status" id="connection-status" data-state="checking" aria-label="Kiểm tra kết nối máy chủ" title="Kiểm tra kết nối máy chủ">
+        <span class="connection-status__dot" aria-hidden="true"></span>
+        <span class="connection-status__label">Đang kiểm tra</span>
+      </button>
+
+      <div class="header-account" id="header-account">
+        <span class="header-account__avatar" id="header-account-avatar" aria-hidden="true">U</span>
+        <a class="header-account__info" href="pages/profile.html" title="Xem và cập nhật hồ sơ">
+          <strong id="header-account-name">Người dùng</strong>
+          <span id="header-account-role">Thành viên</span>
+        </a>
+        <button type="button" class="header-account__logout" id="header-logout" title="Đăng xuất" aria-label="Đăng xuất khỏi tài khoản">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu điều hướng">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,94 @@
+<div class="upload-layout">
+  <div class="upload-panel">
+    <div class="upload-dropzone" id="upload-dropzone" role="button" tabindex="0" aria-describedby="upload-help">
+      <input
+        class="upload-input"
+        id="upload-input"
+        type="file"
+        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+        aria-label="Chọn ảnh tài liệu JPG hoặc PNG"
+      >
+
+      <div class="upload-dropzone__empty" id="upload-empty">
+        <span class="upload-dropzone__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M12 16V5m0 0 4 4m-4-4L8 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h3>Kéo thả ảnh tài liệu vào đây</h3>
+        <p id="upload-help">Hoặc nhấn để chọn ảnh từ máy tính của bạn.</p>
+        <span class="upload-dropzone__formats">JPG · JPEG · PNG · Tối đa 10 MB</span>
+      </div>
+
+      <div class="upload-preview" id="upload-preview" hidden>
+        <div class="upload-preview__image-wrap">
+          <img id="upload-preview-image" alt="" decoding="async">
+          <span class="upload-preview__status badge badge--success">Ảnh đã chọn</span>
+        </div>
+        <div class="upload-preview__meta">
+          <span class="eyebrow">Tệp tin</span>
+          <h3 id="upload-filename">—</h3>
+          <dl class="upload-preview__details">
+            <div>
+              <dt>Kích thước</dt>
+              <dd id="upload-dimensions">—</dd>
+            </div>
+            <div>
+              <dt>Dung lượng</dt>
+              <dd id="upload-filesize">—</dd>
+            </div>
+            <div>
+              <dt>Định dạng</dt>
+              <dd id="upload-filetype">—</dd>
+            </div>
+          </dl>
+          <div class="upload-preview__actions">
+            <button type="button" class="btn btn--secondary btn--sm" id="replace-file">Chọn ảnh khác</button>
+            <button type="button" class="btn btn--ghost btn--sm upload-remove" id="remove-file">Xóa ảnh</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-validating" id="upload-validating" role="status" hidden>
+        <span class="spinner spinner--sm" aria-hidden="true"></span>
+        <span>Đang kiểm tra ảnh...</span>
+      </div>
+
+      <div class="upload-dropzone__overlay" aria-hidden="true">
+        <span>Thả ảnh để chọn</span>
+      </div>
+    </div>
+
+    <div class="upload-error" id="upload-error" role="alert" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 8v5m0 3.5v.1M12 3 2.8 19.5h18.4L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="upload-error-message"></span>
+    </div>
+
+    <p class="upload-note">
+      Ảnh được gửi tới Backend tại <strong>localhost:8080</strong>. Ảnh gốc và ảnh kết quả
+      được lưu riêng trong kho lưu trữ để bạn xem lại trong mục <strong>Lịch sử</strong>.
+    </p>
+  </div>
+
+  <aside class="upload-guide" aria-label="Hướng dẫn chọn ảnh">
+    <span class="upload-guide__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M4 5h16v14H4V5Zm3 10 3-3 2.2 2.2L15 11l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="9" cy="9" r="1.4" fill="currentColor"/>
+      </svg>
+    </span>
+    <h3>Hướng dẫn chọn ảnh</h3>
+    <ul class="upload-guide__list">
+      <li><span class="guide-check" aria-hidden="true"></span>Chọn ảnh chụp hoặc scan rõ nét, không bị nhòe.</li>
+      <li><span class="guide-check" aria-hidden="true"></span>Sử dụng ảnh JPG, JPEG hoặc PNG.</li>
+      <li><span class="guide-check" aria-hidden="true"></span>Dung lượng mỗi ảnh không vượt quá 10 MB.</li>
+      <li><span class="guide-check" aria-hidden="true"></span>Ưu tiên ảnh có ánh sáng đều, tài liệu chiếm phần lớn khung hình.</li>
+    </ul>
+    <div class="upload-guide__tip">
+      <strong>Mẹo:</strong> Ảnh càng rõ và ít nghiêng, kết quả cải thiện càng dễ đọc.
+    </div>
+  </aside>
+</div>

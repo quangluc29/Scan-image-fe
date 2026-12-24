@@ -1,0 +1,116 @@
+.site-footer {
+  padding-top: 3.8rem;
+  color: rgba(226, 232, 240, 0.82);
+  background:
+    radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.22), transparent 34%),
+    #0b172a;
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.75fr));
+  gap: 2.5rem;
+  padding-bottom: 2.8rem;
+}
+
+.site-footer .brand {
+  color: #fff;
+}
+
+.site-footer .brand:hover {
+  color: #fff;
+}
+
+.site-footer .brand__mark {
+  box-shadow: none;
+}
+
+.site-footer .brand__name span {
+  color: #93c5fd;
+}
+
+.site-footer__brand p {
+  max-width: 380px;
+  margin-block: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: rgba(203, 213, 225, 0.82);
+}
+
+.site-footer__brand .badge {
+  color: #bfdbfe;
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(147, 197, 253, 0.25);
+}
+
+.site-footer__column h3 {
+  margin-bottom: 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.site-footer__column ul {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.site-footer__column a,
+.site-footer__column li {
+  font-size: 0.88rem;
+}
+
+.site-footer__column a {
+  color: rgba(203, 213, 225, 0.8);
+  transition: color var(--transition);
+}
+
+.site-footer__column a:hover {
+  color: #fff;
+}
+
+.site-footer__steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.site-footer__steps span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.site-footer__text {
+  font-size: 0.86rem;
+  color: rgba(203, 213, 225, 0.74);
+}
+
+.site-footer__link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #93c5fd !important;
+}
+
+.site-footer__link::after {
+  content: " →";
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.site-footer__bottom p {
+  font-size: 0.78rem;
+  color: rgba(148, 163, 184, 0.9);
+}

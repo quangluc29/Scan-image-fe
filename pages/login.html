@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base href="../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Đăng nhập Scan Image để cải thiện chất lượng ảnh tài liệu và xem lại lịch sử xử lý.">
+  <title>Đăng nhập · Scan Image</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="core/components/button/button.css">
+  <link rel="stylesheet" href="core/components/header/header.css">
+  <link rel="stylesheet" href="core/notification/notification.css">
+  <link rel="stylesheet" href="pages/pages.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body class="auth-page" data-auth-mode="login">
+  <a class="skip-link" href="#auth-main">Bỏ qua điều hướng</a>
+
+  <main id="auth-main" class="auth-shell">
+    <section class="auth-brand" aria-label="Giới thiệu Scan Image">
+      <a class="brand" href="index.html" aria-label="Scan Image - Về trang chủ">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M6 3h9l4 4v14H6V3Zm9 0v5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9 12h6M9 16h6M9 8h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__name">Scan<span>Image</span></span>
+      </a>
+
+      <div class="auth-brand__content">
+        <span class="eyebrow">Công cụ xử lý tài liệu số</span>
+        <h1>Ảnh tài liệu rõ nét hơn, chỉ trong vài giây.</h1>
+        <p>
+          Đăng nhập để tải ảnh scan, tự động cải thiện chất lượng và lưu lại lịch sử xử lý
+          của riêng bạn.
+        </p>
+        <ul class="auth-brand__features">
+          <li>Quy trình bốn bước: NLM → làm phẳng nền → CLAHE (LAB) → sắc nét theo cạnh.</li>
+          <li>Giữ nguyên màu sắc gốc, hạn chế quầng sáng và nhiễu nền.</li>
+          <li>Xem lại ảnh gốc, ảnh kết quả và tải xuống bất cứ lúc nào.</li>
+        </ul>
+      </div>
+
+      <p class="auth-brand__foot">© <span id="footer-year">2026</span> Scan Image · HTML · Spring Boot · Python · MySQL</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <span class="eyebrow">Đăng nhập</span>
+        <h2>Chào mừng trở lại</h2>
+        <p class="auth-card__intro">
+          Nhập tên đăng nhập hoặc email cùng mật khẩu để tiếp tục sử dụng Scan Image.
+        </p>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <label class="field">
+            <span>Tên đăng nhập hoặc email</span>
+            <input
+              type="text"
+              id="login-identifier"
+              name="usernameOrEmail"
+              autocomplete="username"
+              placeholder="vidu@email.com"
+              required
+            >
+          </label>
+
+          <label class="field">
+            <span>Mật khẩu</span>
+            <span class="field__password">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Nhập mật khẩu"
+                required
+              >
+              <button type="button" class="field__toggle" data-toggle-password="login-password">Hiện</button>
+            </span>
+          </label>
+
+          <p class="form-error" id="auth-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn--primary btn--lg auth-submit" id="auth-submit">
+            <span class="btn__label">Đăng nhập</span>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Chưa có tài khoản?
+          <a href="pages/register.html" data-auth-switch>Đăng ký ngay</a>
+        </p>
+        <p class="auth-hint">
+          Tài khoản quản trị mặc định được tạo từ cấu hình máy chủ.
+          Liên hệ quản trị viên nếu bạn cần quyền quản lý người dùng.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="notification-root" class="notification-region" aria-live="polite" aria-atomic="false"></div>
+  <script type="module" src="pages/auth.js"></script>
+</body>
+</html>

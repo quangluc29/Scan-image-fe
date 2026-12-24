@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Scan Image - Tự động cải thiện chất lượng ảnh tài liệu scan bằng khử nhiễu NLM, làm phẳng nền, CLAHE trên LAB và làm sắc nét theo cạnh.">
+  <title>Scan Image - cải thiện chất lượng ảnh tài liệu </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="core/components/header/header.css">
+  <link rel="stylesheet" href="core/components/footer/footer.css">
+  <link rel="stylesheet" href="core/components/button/button.css">
+  <link rel="stylesheet" href="core/components/loading/loading.css">
+  <link rel="stylesheet" href="core/components/lightbox/lightbox.css">
+  <link rel="stylesheet" href="core/notification/notification.css">
+  <link rel="stylesheet" href="features/upload/upload.css">
+  <link rel="stylesheet" href="features/processing/processing.css">
+  <link rel="stylesheet" href="features/result/result.css">
+  <link rel="stylesheet" href="features/comparison/comparison.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <div id="header-root"></div>
+
+  <main id="main-content">
+    <section class="hero" id="trang-chu" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Công cụ xử lý tài liệu số
+          </span>
+          <h1 id="hero-title">cải thiện chất lượng ảnh tài liệu </h1>
+          <p class="hero__description">
+            Ứng dụng công nghệ xử lý ảnh để giảm nhiễu, cải thiện độ tương phản, tăng độ sắc nét
+            và nâng cao khả năng đọc của tài liệu scan.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#tai-anh">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 16V4m0 0 4 4m-4-4L8 8M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Tải ảnh tài liệu
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#quy-trinh">Xem quy trình xử lý</a>
+          </div>
+          <ul class="hero__facts" aria-label="Thông tin nhanh">
+            <li><strong>4</strong><span>bước xử lý tự động</span></li>
+            <li><strong>JPG · PNG</strong><span>định dạng hỗ trợ</span></li>
+            <li><strong>10 MB</strong><span>dung lượng tối đa</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="document-preview">
+            <div class="document-preview__toolbar">
+              <span class="document-preview__dots"><i></i><i></i><i></i></span>
+              <span class="document-preview__tag">Tài liệu scan</span>
+            </div>
+            <div class="document-preview__paper">
+              <span class="paper-line paper-line--heading"></span>
+              <span class="paper-line paper-line--short"></span>
+              <span class="paper-line"></span>
+              <span class="paper-line"></span>
+              <span class="paper-line paper-line--medium"></span>
+              <span class="paper-line"></span>
+              <span class="paper-line paper-line--short"></span>
+              <span class="paper-line"></span>
+              <span class="paper-line paper-line--medium"></span>
+              <span class="scan-beam"></span>
+            </div>
+            <div class="document-preview__status">
+              <span><span class="status-dot"></span>Đang tự động cải thiện</span>
+              <span class="badge badge--success">Python · OpenCV</span>
+            </div>
+          </div>
+          <span class="floating-chip floating-chip--one">Khử nhiễu NLM</span>
+          <span class="floating-chip floating-chip--two">CLAHE · LAB</span>
+          <span class="floating-chip floating-chip--three">Sắc nét theo cạnh</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tai-anh" aria-labelledby="upload-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Bắt đầu</span>
+          <h2 id="upload-title">Tải ảnh tài liệu của bạn</h2>
+          <p>Chọn ảnh scan rõ ràng để hệ thống tự động phân tích và cải thiện chất lượng.</p>
+        </div>
+        <div id="upload-root">
+          <div class="fragment-placeholder" role="status">Đang tải khu vực tải ảnh...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quy-trinh" aria-labelledby="processing-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Quy trình tự động</span>
+          <h2 id="processing-title">Ba bước xử lý tự động theo chất lượng ảnh</h2>
+          <p>
+            Hệ thống phân tích độ nhiễu, tương phản và độ nét của ảnh đầu vào để chọn lọc
+            Median Filter, CLAHE trên kênh sáng LAB và Unsharp Mask phù hợp, giữ nguyên màu sắc
+            và kích thước gốc.
+          </p>
+        </div>
+
+        <div class="processing-card">
+          <div class="processing-card__header">
+            <div>
+              <h3>Quy trình xử lý ảnh</h3>
+            </div>
+            <span class="badge badge--primary">tự động</span>
+          </div>
+
+          <div class="processing-steps" id="processing-steps">
+            <article class="step-card">
+              <span class="step-card__number">1</span>
+              <div class="step-card__content">
+                <h4>Lọc trung vị (Median Filter)</h4>
+                <p>Giảm nhiễu chấm trên tài liệu scan khi ảnh có nhiễu, giữ tốt đường viền chữ.</p>
+                <div class="parameter-chips">
+                  <span>Kernel <strong>3×3</strong></span>
+                </div>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-card__number">2</span>
+              <div class="step-card__content">
+                <h4>CLAHE trên LAB</h4>
+                <p>Tăng tương phản cục bộ trên kênh L khi chữ nhạt, giữ nền sáng và không lệch màu.</p>
+                <div class="parameter-chips">
+                  <span>Clip Limit <strong>1.35–1.75</strong></span>
+                  <span>Tile Grid <strong>8 / 16</strong></span>
+                </div>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-card__number">3</span>
+              <div class="step-card__content">
+                <h4>Unsharp Mask</h4>
+                <p>Làm sắc nét viền chữ thích ứng theo độ mờ của ảnh, hãm quầng sáng trắng quanh nét chữ.</p>
+                <div class="parameter-chips">
+                  <span>Sigma <strong>Thích ứng</strong></span>
+                  <span>Strength <strong>0.60–1.45</strong></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="processing-loader" id="processing-loader" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <div>
+              <p class="processing-loader__title">Đang phân tích và cải thiện ảnh tài liệu...</p>
+              <p class="processing-loader__text">
+                Hệ thống đang thực hiện Median Filter → CLAHE (LAB) → Unsharp Mask theo chất lượng ảnh.
+                Vui lòng chờ trong giây lát.
+              </p>
+            </div>
+          </div>
+
+          <div class="processing-actions">
+            <p class="processing-hint" id="processing-hint">Chọn ảnh tài liệu để bắt đầu.</p>
+            <button type="button" class="btn btn--primary btn--lg process-button" id="process-button" disabled>
+              <span class="btn__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1L6.5 8.5l4.1-1.4L12 3Zm6 10 .8 2.2L21 16l-2.2.8L18 19l-.8-2.2L15 16l2.2-.8L18 13Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="btn__label">TỰ ĐỘNG CẢI THIỆN ẢNH</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="ket-qua" aria-labelledby="result-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Kết quả</span>
+          <h2 id="result-title">Ảnh cải thiện sau khi xử lý</h2>
+          <p>Ảnh giữ màu sắc và kích thước gốc, rõ nét và dễ đọc hơn sau quy trình xử lý tự động.</p>
+        </div>
+        <div id="result-root" aria-live="polite">
+          <div class="fragment-placeholder" role="status">Đang tải khu vực kết quả...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="so-sanh" aria-labelledby="comparison-title" hidden>
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">So sánh</span>
+          <h2 id="comparison-title">Đánh giá hiệu quả cải thiện ảnh</h2>
+          <p>So sánh trực quan ảnh gốc và ảnh đã được cải thiện bằng chế độ cạnh nhau hoặc thanh trượt.</p>
+        </div>
+        <div id="comparison-root"></div>
+      </div>
+    </section>
+
+    <section class="section section--compact" id="tai-ve" aria-labelledby="download-title">
+      <div class="container">
+        <div class="download-panel">
+          <div class="download-panel__info">
+            <span class="eyebrow">Xuất kết quả</span>
+            <h2 id="download-title">Tải ảnh kết quả</h2>
+            <p>Ảnh được tạo từ lần xử lý gần nhất. Bạn có thể tải ngay ảnh cải thiện.</p>
+          </div>
+          <div class="download-panel__actions">
+            <button type="button" class="btn btn--secondary" id="download-enhanced" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Tải ảnh cải thiện
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="gioi-thieu" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Giới thiệu</span>
+          <h2 id="about-title">Scan Image dành cho tài liệu số hóa</h2>
+          <p>
+            Website hỗ trợ sinh viên, văn phòng và cá nhân nhanh chóng làm sạch ảnh tài liệu
+            được scan từ giấy, phục vụ lưu trữ, nghiên cứu và báo cáo.
+          </p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <span class="about-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h9l4 4v14H6V3Zm9 0v5h4M9 12h6M9 16h6M9 8h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Xử lý tài liệu thực tế</h3>
+            <p>Nhận ảnh JPG, JPEG hoặc PNG và trả về ảnh cải thiện sắc nét, giữ màu sắc gốc.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M4 18V9m5 9V5m5 13v-7m5 7V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Ba bước kết hợp</h3>
+            <p>Median Filter giảm nhiễu chấm, CLAHE tăng tương phản chữ và nền, Unsharp Mask làm sắc nét đường viền ký tự.</p>
+          </article>
+          <article class="about-card">
+            <span class="about-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Kiến trúc dễ bảo trì</h3>
+            <p>Frontend Vanilla JavaScript tách module rõ ràng, kết nối trực tiếp với REST API Spring Boot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="notification-root" class="notification-region" aria-live="polite" aria-atomic="false"></div>
+  <div id="lightbox-root"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

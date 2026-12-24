@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base href="../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lịch sử cải thiện ảnh tài liệu của bạn trên Scan Image.">
+  <title>Lịch sử cá nhân · Scan Image</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="core/components/header/header.css">
+  <link rel="stylesheet" href="core/components/footer/footer.css">
+  <link rel="stylesheet" href="core/components/button/button.css">
+  <link rel="stylesheet" href="core/components/lightbox/lightbox.css">
+  <link rel="stylesheet" href="core/notification/notification.css">
+  <link rel="stylesheet" href="pages/pages.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body data-page="history">
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <div id="header-root"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Không gian cá nhân
+          </span>
+          <h1>Lịch sử cải thiện ảnh</h1>
+          <p>
+            Mỗi lần xử lý đều được lưu lại cùng ảnh gốc và ảnh kết quả. Bạn có thể xem lại,
+            tải xuống hoặc xóa những bản ghi không cần thiết.
+          </p>
+        </div>
+
+        <div class="page-actions">
+          <a class="btn btn--primary" href="index.html#tai-anh">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 16V4m0 0 4 4m-4-4L8 8M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Xử lý ảnh mới
+          </a>
+          <button type="button" class="btn btn--ghost" id="history-refresh">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Làm mới
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" aria-labelledby="history-title">
+      <div class="container">
+        <div class="history-toolbar">
+          <div>
+            <h2 id="history-title" class="visually-hidden">Danh sách lịch sử</h2>
+            <p id="history-summary" aria-live="polite">Đang tải lịch sử xử lý...</p>
+          </div>
+        </div>
+
+        <div class="history-grid" id="history-grid" aria-busy="true">
+          <div class="history-skeleton"></div>
+          <div class="history-skeleton"></div>
+          <div class="history-skeleton"></div>
+        </div>
+
+        <div class="history-empty" id="history-empty" hidden>
+          <span class="badge badge--primary">Chưa có dữ liệu</span>
+          <h3>Bạn chưa xử lý ảnh nào</h3>
+          <p>
+            Tải lên một ảnh tài liệu và nhấn “Tự động cải thiện ảnh”. Kết quả sẽ xuất hiện
+            tại đây để bạn xem lại bất cứ lúc nào.
+          </p>
+          <a class="btn btn--primary" href="index.html#tai-anh">Bắt đầu xử lý ảnh</a>
+        </div>
+
+        <nav class="pagination" id="history-pagination" aria-label="Phân trang lịch sử" hidden>
+          <button type="button" id="history-prev">← Trang trước</button>
+          <span id="history-page-label">Trang 1 / 1</span>
+          <button type="button" id="history-next">Trang sau →</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+  <div id="notification-root" class="notification-region" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal-root" id="history-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="history-modal-title">Chi tiết lần xử lý</h2>
+          <p id="history-modal-subtitle">—</p>
+        </div>
+        <button type="button" class="modal-close" id="history-modal-close" aria-label="Đóng chi tiết">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="scan-compare">
+          <figure>
+            <div class="scan-compare__frame">
+              <img id="history-modal-original" alt="Ảnh gốc" hidden>
+            </div>
+            <figcaption>
+              <span>Ảnh gốc</span>
+              <span id="history-modal-original-meta">—</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="scan-compare__frame">
+              <img id="history-modal-result" alt="Ảnh cải thiện" hidden>
+            </div>
+            <figcaption>
+              <span>Ảnh cải thiện</span>
+              <span id="history-modal-result-meta">—</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <dl class="detail-grid" id="history-modal-details"></dl>
+        <ol class="detail-steps" id="history-modal-steps"></ol>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn--primary btn--sm" id="history-modal-download">
+            Tải ảnh cải thiện
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="history-modal-delete">
+            Xóa bản ghi này
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="pages/history.js"></script>
+</body>
+</html>

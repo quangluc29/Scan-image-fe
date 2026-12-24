@@ -1,0 +1,73 @@
+<div class="comparison-card">
+  <div class="comparison-card__header">
+    <div>
+      <h3>So sánh trực quan</h3>
+      <p>Chọn chế độ cạnh nhau hoặc dùng thanh trượt để đối chiếu ảnh gốc với ảnh cải thiện.</p>
+    </div>
+    <div class="comparison-toggle" role="group" aria-label="Chế độ so sánh">
+      <button type="button" class="comparison-toggle__button is-active" data-mode="side" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="5" width="7.5" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="13.5" y="5" width="7.5" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        Cạnh nhau
+      </button>
+      <button type="button" class="comparison-toggle__button" data-mode="slider" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 12h16M9 7l-5 5 5 5m6-10 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Thanh trượt
+      </button>
+    </div>
+  </div>
+
+  <div class="comparison-view" data-comparison-view="side">
+    <div class="comparison-side-by-side">
+      <figure class="comparison-side">
+        <div class="comparison-side__frame">
+          <img data-role="side-original" alt="Ảnh gốc trước khi xử lý" decoding="async">
+        </div>
+        <figcaption>
+          <span class="badge badge--neutral">Ảnh gốc</span>
+          <span>Trước xử lý</span>
+        </figcaption>
+      </figure>
+      <figure class="comparison-side">
+        <div class="comparison-side__frame">
+          <img data-role="side-enhanced" alt="Ảnh sau khi cải thiện" decoding="async">
+        </div>
+        <figcaption>
+          <span class="badge badge--primary">Ảnh cải thiện</span>
+          <span>Sau xử lý</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="comparison-view" data-comparison-view="slider" hidden>
+    <div class="comparison-slider">
+      <div class="comparison-stage" data-role="comparison-stage">
+        <img class="comparison-stage__base" data-role="slider-original" alt="Ảnh gốc" decoding="async">
+        <div class="comparison-stage__overlay" data-role="slider-overlay">
+          <img data-role="slider-enhanced" alt="Ảnh cải thiện" decoding="async">
+        </div>
+        <span class="comparison-label comparison-label--left">Ảnh gốc</span>
+        <span class="comparison-label comparison-label--right">Ảnh cải thiện</span>
+        <div class="comparison-handle" aria-hidden="true">
+          <span class="comparison-handle__grip"></span>
+        </div>
+        <input
+          class="comparison-range"
+          data-role="slider-range"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="50"
+          aria-label="Kéo để so sánh ảnh gốc và ảnh cải thiện"
+        >
+      </div>
+      <p class="comparison-slider__hint">Kéo thanh trượt hoặc dùng phím mũi tên để so sánh hai phiên bản ảnh.</p>
+    </div>
+  </div>
+</div>

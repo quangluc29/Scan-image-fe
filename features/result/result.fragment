@@ -1,0 +1,119 @@
+<div class="result-view" data-result-view="empty">
+  <div class="result-state result-state--empty">
+    <span class="result-state__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M4 5h16v14H4V5Zm3 10 3-3 2.2 2.2L15 11l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <circle cx="9" cy="9" r="1.4" fill="currentColor"/>
+      </svg>
+    </span>
+    <h3 id="result-empty-title">Chưa có kết quả xử lý</h3>
+    <p id="result-empty-description">Tải ảnh tài liệu và nhấn “Tự động cải thiện ảnh” để xem kết quả tại đây.</p>
+    <a class="btn btn--secondary btn--sm" href="#tai-anh" data-role="empty-action">Chọn ảnh tài liệu</a>
+  </div>
+</div>
+
+<div class="result-view" data-result-view="processing" hidden>
+  <div class="result-processing">
+    <div class="result-processing__head">
+      <span class="spinner spinner--lg" aria-hidden="true"></span>
+      <div>
+        <h3>Đang tạo kết quả xử lý</h3>
+        <p>Hệ thống đang thực hiện khử nhiễu NLM, làm phẳng nền, CLAHE trên LAB và làm sắc nét theo cạnh.</p>
+      </div>
+    </div>
+    <div class="result-skeletons" aria-hidden="true">
+      <div class="result-skeleton">
+        <span class="skeleton result-skeleton__line"></span>
+        <span class="skeleton result-skeleton__frame"></span>
+        <span class="skeleton result-skeleton__line result-skeleton__line--short"></span>
+      </div>
+      <div class="result-skeleton">
+        <span class="skeleton result-skeleton__line"></span>
+        <span class="skeleton result-skeleton__frame"></span>
+        <span class="skeleton result-skeleton__line result-skeleton__line--short"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="result-view" data-result-view="error" hidden>
+  <div class="result-state result-state--error">
+    <span class="result-state__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M12 8v5m0 3.5v.1M12 3 2.8 19.5h18.4L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <h3>Không thể hiển thị kết quả</h3>
+    <p id="result-error-message">Đã xảy ra lỗi khi xử lý ảnh. Vui lòng thử lại.</p>
+    <a class="btn btn--secondary btn--sm" href="#quy-trinh">Quay lại xử lý</a>
+  </div>
+</div>
+
+<div class="result-view" data-result-view="success" hidden>
+  <div class="result-grid">
+    <article class="result-card">
+      <div class="result-card__header">
+        <div>
+          <span class="result-card__eyebrow">Trước xử lý</span>
+          <h3>Ảnh gốc</h3>
+        </div>
+        <span class="badge badge--neutral" data-role="original-badge">JPG</span>
+      </div>
+      <button type="button" class="result-card__frame" data-role="original-open" aria-label="Xem ảnh gốc">
+        <img data-role="original-image" alt="Ảnh gốc" decoding="async">
+        <span class="result-card__zoom">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 4 4M11 8v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Phóng to
+        </span>
+      </button>
+      <dl class="result-meta">
+        <div><dt>Tệp tin</dt><dd data-role="original-name">—</dd></div>
+        <div><dt>Kích thước</dt><dd data-role="original-dimensions">—</dd></div>
+        <div><dt>Dung lượng</dt><dd data-role="original-size">—</dd></div>
+      </dl>
+    </article>
+
+    <article class="result-card result-card--enhanced">
+      <div class="result-card__header">
+        <div>
+          <span class="result-card__eyebrow">Sau xử lý</span>
+          <h3>Ảnh cải thiện</h3>
+        </div>
+        <span class="badge badge--primary" data-role="enhanced-badge">PNG</span>
+      </div>
+      <button type="button" class="result-card__frame" data-role="enhanced-open" aria-label="Xem ảnh cải thiện">
+        <img data-role="enhanced-image" alt="Ảnh cải thiện" decoding="async">
+        <span class="result-card__zoom">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 4 4M11 8v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Phóng to
+        </span>
+      </button>
+      <dl class="result-meta">
+        <div><dt>Tệp tin</dt><dd data-role="enhanced-name">—</dd></div>
+        <div><dt>Kích thước</dt><dd data-role="enhanced-dimensions">—</dd></div>
+        <div><dt>Kênh màu</dt><dd data-role="enhanced-channels">—</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <div class="result-summary">
+    <div class="result-summary__head">
+      <div>
+        <span class="eyebrow">Trạng thái xử lý</span>
+        <h3 data-role="result-title">Đã hoàn tất quy trình cải thiện ảnh</h3>
+      </div>
+      <div class="result-summary__stats">
+        <span class="badge badge--success">Hoàn tất</span>
+        <span class="result-summary__time" data-role="result-time">—</span>
+      </div>
+    </div>
+    <ol class="result-steps" data-role="result-steps"></ol>
+    <p class="result-summary__note" data-role="result-note"></p>
+  </div>
+</div>

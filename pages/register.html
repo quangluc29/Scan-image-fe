@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base href="../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tạo tài khoản Scan Image để lưu lịch sử cải thiện ảnh tài liệu của bạn.">
+  <title>Đăng ký · Scan Image</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="core/components/button/button.css">
+  <link rel="stylesheet" href="core/notification/notification.css">
+  <link rel="stylesheet" href="pages/pages.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body class="auth-page" data-auth-mode="register">
+  <a class="skip-link" href="#auth-main">Bỏ qua điều hướng</a>
+
+  <main id="auth-main" class="auth-shell">
+    <section class="auth-brand" aria-label="Giới thiệu Scan Image">
+      <a class="brand" href="index.html" aria-label="Scan Image - Về trang chủ">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M6 3h9l4 4v14H6V3Zm9 0v5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9 12h6M9 16h6M9 8h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__name">Scan<span>Image</span></span>
+      </a>
+
+      <div class="auth-brand__content">
+        <span class="eyebrow">Tạo tài khoản miễn phí</span>
+        <h1>Bắt đầu số hóa tài liệu của bạn.</h1>
+        <p>
+          Mỗi tài khoản có lịch sử xử lý riêng, giúp bạn đối chiếu ảnh gốc và ảnh cải thiện
+          bất cứ lúc nào.
+        </p>
+        <ul class="auth-brand__features">
+          <li>Tải ảnh JPG, JPEG hoặc PNG tối đa 10 MB.</li>
+          <li>So sánh trước/sau và tải ảnh kết quả chất lượng cao.</li>
+          <li>Quản lý lịch sử cá nhân, xóa những lần xử lý không cần thiết.</li>
+        </ul>
+      </div>
+
+      <p class="auth-brand__foot">© <span id="footer-year">2026</span> Scan Image · HTML · Spring Boot · Python · MySQL</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <span class="eyebrow">Đăng ký</span>
+        <h2>Tạo tài khoản mới</h2>
+        <p class="auth-card__intro">
+          Chỉ mất một phút để tạo tài khoản và bắt đầu cải thiện ảnh tài liệu.
+        </p>
+
+        <form class="auth-form" id="register-form" novalidate>
+          <label class="field">
+            <span>Tên đăng nhập <small>3–32 ký tự</small></span>
+            <input
+              type="text"
+              id="register-username"
+              name="username"
+              autocomplete="username"
+              placeholder="vidu: nguyenvana"
+              minlength="3"
+              maxlength="32"
+              required
+            >
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input
+              type="email"
+              id="register-email"
+              name="email"
+              autocomplete="email"
+              placeholder="vidu@email.com"
+              required
+            >
+          </label>
+
+          <label class="field">
+            <span>Tên hiển thị <small>không bắt buộc</small></span>
+            <input
+              type="text"
+              id="register-display-name"
+              name="displayName"
+              autocomplete="name"
+              placeholder="Nguyễn Văn A"
+              maxlength="120"
+            >
+          </label>
+
+          <label class="field">
+            <span>Mật khẩu <small>tối thiểu 6 ký tự</small></span>
+            <span class="field__password">
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                autocomplete="new-password"
+                placeholder="Tạo mật khẩu"
+                minlength="6"
+                required
+              >
+              <button type="button" class="field__toggle" data-toggle-password="register-password">Hiện</button>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>Nhập lại mật khẩu</span>
+            <input
+              type="password"
+              id="register-confirm"
+              name="confirmPassword"
+              autocomplete="new-password"
+              placeholder="Nhập lại mật khẩu"
+              required
+            >
+          </label>
+
+          <p class="form-error" id="auth-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn--primary btn--lg auth-submit" id="auth-submit">
+            <span class="btn__label">Tạo tài khoản</span>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Đã có tài khoản?
+          <a href="pages/login.html" data-auth-switch>Đăng nhập</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="notification-root" class="notification-region" aria-live="polite" aria-atomic="false"></div>
+  <script type="module" src="pages/auth.js"></script>
+</body>
+</html>
