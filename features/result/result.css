@@ -350,6 +350,39 @@
   color: var(--color-text-muted);
 }
 
+.result-step__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.result-step__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08rem 0.42rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.result-step__status.is-applied {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+}
+
+.result-step__status.is-skipped {
+  color: var(--color-text-soft);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+}
+
+.result-step__reason {
+  font-size: 0.71rem;
+  color: var(--color-text-soft);
+}
+
 .result-step__time {
   font-size: 0.68rem;
   font-weight: 600;

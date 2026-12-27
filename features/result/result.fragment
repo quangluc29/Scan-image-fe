@@ -18,7 +18,7 @@
       <span class="spinner spinner--lg" aria-hidden="true"></span>
       <div>
         <h3>Đang tạo kết quả xử lý</h3>
-        <p>Hệ thống đang thực hiện khử nhiễu NLM, làm phẳng nền, CLAHE trên LAB và làm sắc nét theo cạnh.</p>
+        <p id="result-processing-text">Hệ thống đang xử lý ảnh tài liệu theo chế độ bạn đã chọn. Vui lòng chờ trong giây lát.</p>
       </div>
     </div>
     <div class="result-skeletons" aria-hidden="true">
@@ -96,6 +96,7 @@
       </button>
       <dl class="result-meta">
         <div><dt>Tệp tin</dt><dd data-role="enhanced-name">—</dd></div>
+        <div><dt>Phương pháp</dt><dd data-role="enhanced-method">—</dd></div>
         <div><dt>Kích thước</dt><dd data-role="enhanced-dimensions">—</dd></div>
         <div><dt>Kênh màu</dt><dd data-role="enhanced-channels">—</dd></div>
       </dl>

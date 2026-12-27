@@ -26,7 +26,7 @@ export const APP_CONFIG = Object.freeze({
   maxFileSizeBytes: 10 * 1024 * 1024,
   acceptedExtensions: Object.freeze(["jpg", "jpeg", "png"]),
   acceptedMimeTypes: Object.freeze(["image/jpeg", "image/png"]),
-  requestTimeoutMs: 180000,
+  requestTimeoutMs: 260000,
   authRequestTimeoutMs: 20000,
   healthCheckTimeoutMs: 6000,
   healthCheckIntervalMs: 30000,

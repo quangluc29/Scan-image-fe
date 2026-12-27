@@ -80,6 +80,23 @@ function showSkeletons(grid) {
   }
 }
 
+function methodLabel(item) {
+  const metrics = item?.metrics;
+  if (metrics?.mode === "HYBRID" || metrics?.mode === "REAL_ESRGAN") {
+    const modelName = metrics.modelName || metrics.model || "Real-ESRGAN";
+    const scale = metrics.outscale ? ` · ${metrics.outscale}×` : "";
+    const dn =
+      metrics.denoiseStrength !== undefined && metrics.denoiseStrength !== null
+        ? ` · dn ${Number(metrics.denoiseStrength).toFixed(2)}`
+        : "";
+    return metrics.mode === "HYBRID"
+      ? `AI+OpenCV · ${modelName}${scale}${dn}`
+      : `${modelName}${scale}${dn}`;
+  }
+
+  return "OpenCV";
+}
+
 function buildCard(item) {
   const article = document.createElement("article");
   article.className = "history-card";
@@ -122,7 +139,10 @@ function buildCard(item) {
     meta.append(wrapper);
   };
 
-  addMeta("Kích thước", dimensionsLabel(item.originalImage));
+  const origDims = dimensionsLabel(item.originalImage);
+  const resDims = dimensionsLabel(item.enhancedImage);
+  addMeta("Phương pháp", methodLabel(item));
+  addMeta("Kích thước", origDims === resDims ? origDims : `${origDims} → ${resDims}`);
   addMeta("Dung lượng", formatFileSize(item.originalImage?.sizeBytes || 0));
   addMeta("Thời gian xử lý", durationLabel(item.processingTimeMs));
   addMeta("Ngày tạo", formatDate(item.createdAt));
@@ -368,22 +388,64 @@ async function openDetail(historyId) {
     details.append(itemElement);
   };
 
+  const metrics = item.metrics || {};
+
+  addDetail("Phương pháp", methodLabel(item));
   addDetail("Tệp gốc", item.originalImage?.filename || "—");
   addDetail("Tệp kết quả", item.enhancedImage?.filename || "—");
+  addDetail("Kích thước gốc", dimensionsLabel(item.originalImage));
+  if (metrics.intermediateSize?.width && metrics.intermediateSize?.height) {
+    addDetail(
+      "Kích thước trung gian (AI)",
+      `${dimensionsLabel(metrics.intermediateSize)}${metrics.intermediateSize.bytes ? ` (${formatFileSize(metrics.intermediateSize.bytes)})` : ""}`
+    );
+  }
+  addDetail("Kích thước kết quả", dimensionsLabel(item.enhancedImage));
   addDetail("Dung lượng gốc", formatFileSize(item.originalImage?.sizeBytes || 0));
   addDetail("Dung lượng kết quả", formatFileSize(item.enhancedImage?.sizeBytes || 0));
   addDetail("Thời gian xử lý", durationLabel(item.processingTimeMs));
+
+  if (metrics.aiProcessingTimeMs !== undefined && metrics.opencvProcessingTimeMs !== undefined) {
+    addDetail(
+      "Thời gian AI / OpenCV",
+      `${durationLabel(metrics.aiProcessingTimeMs)} / ${durationLabel(metrics.opencvProcessingTimeMs)}`
+    );
+  }
+  if (Number.isFinite(Number(metrics.vramPeakMb)) && Number(metrics.vramPeakMb) > 0) {
+    addDetail("VRAM đỉnh", `${metrics.vramPeakMb} MB (${metrics.device || "CUDA"})`);
+  }
+  if (Array.isArray(metrics.opencvAppliedAlgorithms)) {
+    const names = metrics.opencvAppliedAlgorithms.map((entry) => entry.name || entry.id);
+    addDetail("OpenCV đã chạy", names.length ? names.join(", ") : "Không có");
+  }
+  if (Array.isArray(metrics.opencvSkippedAlgorithms) && metrics.opencvSkippedAlgorithms.length > 0) {
+    const names = metrics.opencvSkippedAlgorithms.map((entry) => entry.name || entry.id);
+    addDetail("OpenCV bỏ qua", names.join(", "));
+  }
   addDetail("Ngày tạo", formatDate(item.createdAt));
 
   steps.replaceChildren();
 
   (item.steps || []).forEach((step, index) => {
     const element = document.createElement("li");
+    const statusSuffix =
+      typeof step.parameters?.applied === "boolean"
+        ? step.parameters.applied
+          ? " [Đã chạy]"
+          : " [Bỏ qua]"
+        : "";
     const heading = document.createElement("strong");
-    heading.textContent = `${step.order ?? index + 1}. ${step.name || step.id || "Bước xử lý"}`;
+    heading.textContent = `${step.order ?? index + 1}. ${step.name || step.id || "Bước xử lý"}${statusSuffix}`;
     const description = document.createElement("span");
     description.textContent = step.description || "";
     element.append(heading, description);
+
+    if (step.parameters?.reason) {
+      const reason = document.createElement("span");
+      reason.className = "cell-sub";
+      reason.textContent = step.parameters.reason;
+      element.append(reason);
+    }
 
     if (step.durationMs !== undefined) {
       const time = document.createElement("span");

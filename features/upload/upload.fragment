@@ -66,6 +66,99 @@
       </svg>
       <span id="upload-error-message"></span>
     </div>
+
+    <section class="mode-selector" id="mode-selector" aria-label="Phương pháp xử lý ảnh">
+      <div class="mode-selector__head">
+        <div>
+          <h3>Phương pháp xử lý</h3>
+          <p>Chọn OpenCV nhanh gọn, Real-ESRGAN bằng AI hoặc kết hợp Real-ESRGAN + OpenCV.</p>
+        </div>
+        <span class="badge badge--primary" id="mode-active-badge">OpenCV · Mặc định</span>
+      </div>
+
+      <div class="mode-selector__options" role="radiogroup" aria-label="Chế độ xử lý ảnh">
+        <label class="mode-option is-selected" for="mode-opencv">
+          <input type="radio" name="processing-mode" id="mode-opencv" value="OPENCV" checked>
+          <span class="mode-option__body">
+            <span class="mode-option__title">
+              <strong>OpenCV</strong>
+              <span class="badge badge--success">Mặc định</span>
+            </span>
+            <span class="mode-option__desc">Median Filter → CLAHE → Unsharp Mask. Nhanh, giữ đúng nét chữ tiếng Việt, không cần cấu hình AI.</span>
+          </span>
+        </label>
+
+        <label class="mode-option" for="mode-real-esrgan">
+          <input type="radio" name="processing-mode" id="mode-real-esrgan" value="REAL_ESRGAN">
+          <span class="mode-option__body">
+            <span class="mode-option__title">
+              <strong>Real-ESRGAN</strong>
+              <span class="badge badge--neutral">AI</span>
+            </span>
+            <span class="mode-option__desc">Phục hồi &amp; nâng độ phân giải bằng Deep Learning (cần dịch vụ Real-ESRGAN sẵn sàng).</span>
+          </span>
+        </label>
+
+        <label class="mode-option" for="mode-hybrid">
+          <input type="radio" name="processing-mode" id="mode-hybrid" value="HYBRID">
+          <span class="mode-option__body">
+            <span class="mode-option__title">
+              <strong>Real-ESRGAN + OpenCV</strong>
+              <span class="badge badge--primary">Kết hợp</span>
+            </span>
+            <span class="mode-option__desc">Chạy AI Real-ESRGAN trước, sau đó tự động lọc/tăng tương phản bằng OpenCV.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="ai-options" id="ai-options" hidden>
+        <p class="ai-hybrid-note" id="hybrid-note" hidden>
+          <strong>Quy trình kết hợp:</strong> Ảnh gốc sẽ đi qua <strong>Real-ESRGAN</strong> trước để phục hồi chi tiết và phóng độ phân giải, sau đó đi qua <strong>OpenCV</strong> (tự động chọn Median Filter, CLAHE hoặc Unsharp Mask theo chất lượng ảnh trung gian).
+        </p>
+        <div class="ai-options__grid">
+          <div class="ai-field">
+            <label class="ai-field__label" for="ai-model">Model AI</label>
+            <select class="ai-field__control" id="ai-model">
+              <option value="x4plus" selected>RealESRGAN_x4plus (Nét chi tiết tổng quát)</option>
+              <option value="general-x4v3">realesr-general-x4v3 (Khử nhiễu nhanh, có Denoise)</option>
+            </select>
+          </div>
+
+          <div class="ai-field">
+            <span class="ai-field__label" id="ai-outscale-label">Độ phóng (Outscale)</span>
+            <div class="ai-segmented" role="group" aria-labelledby="ai-outscale-label">
+              <button type="button" class="ai-segmented__btn" data-outscale="1" aria-pressed="false">1×</button>
+              <button type="button" class="ai-segmented__btn is-active" data-outscale="2" aria-pressed="true">2×</button>
+              <button type="button" class="ai-segmented__btn" data-outscale="4" aria-pressed="false">4×</button>
+            </div>
+          </div>
+
+          <div class="ai-field">
+            <label class="ai-field__label" for="ai-tile">Tile Size</label>
+            <select class="ai-field__control" id="ai-tile">
+              <option value="512" selected>512 px (Mặc định)</option>
+              <option value="256">256 px (Tiết kiệm VRAM)</option>
+              <option value="400">400 px</option>
+              <option value="1024">1024 px</option>
+              <option value="0">0 (Không chia tile)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ai-field ai-field--denoise" id="ai-denoise-group" hidden>
+          <div class="ai-field__row">
+            <label class="ai-field__label" for="ai-denoise">Denoise Strength (DNI)</label>
+            <output class="ai-field__value" id="ai-denoise-value" for="ai-denoise">0.50</output>
+          </div>
+          <input class="ai-range" id="ai-denoise" type="range" min="0" max="1" step="0.05" value="0.5">
+          <div class="ai-range__scale">
+            <span>0.0 (Giữ chi tiết gốc)</span>
+            <span>0.5 (Cân bằng)</span>
+            <span>1.0 (Khử nhiễu mạnh)</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <aside class="upload-guide" aria-label="Hướng dẫn chọn ảnh">

@@ -39,9 +39,11 @@ function initResult(root) {
     enhancedBadge: get("enhanced-badge"),
     enhancedImage: get("enhanced-image"),
     enhancedName: get("enhanced-name"),
+    enhancedMethod: get("enhanced-method"),
     enhancedDimensions: get("enhanced-dimensions"),
     enhancedChannels: get("enhanced-channels"),
     enhancedOpen: get("enhanced-open"),
+    processingText: qs("#result-processing-text", root),
     resultTitle: get("result-title"),
     resultTime: get("result-time"),
     resultSteps: get("result-steps"),
@@ -140,13 +142,31 @@ function initResult(root) {
       const body = document.createElement("div");
       body.className = "result-step__body";
 
+      const heading = document.createElement("div");
+      heading.className = "result-step__heading";
+
       const name = document.createElement("strong");
       name.textContent = step.name || step.id || `Bước ${index + 1}`;
+      heading.append(name);
+
+      if (typeof step.parameters?.applied === "boolean") {
+        const status = document.createElement("span");
+        status.className = `result-step__status ${step.parameters.applied ? "is-applied" : "is-skipped"}`;
+        status.textContent = step.parameters.applied ? "Đã chạy" : "Bỏ qua";
+        heading.append(status);
+      }
 
       const description = document.createElement("span");
       description.textContent = step.description || "";
 
-      body.append(name, description);
+      body.append(heading, description);
+
+      if (step.parameters?.reason) {
+        const reason = document.createElement("span");
+        reason.className = "result-step__reason";
+        reason.textContent = step.parameters.reason;
+        body.append(reason);
+      }
 
       const time = document.createElement("span");
       time.className = "result-step__time";
@@ -157,8 +177,103 @@ function initResult(root) {
     });
   };
 
+  const formatMethodLabel = (result) => {
+    const metrics = result?.metrics || {};
+    if (metrics.mode === "HYBRID" || metrics.mode === "REAL_ESRGAN") {
+      const modelLabel = metrics.modelName || metrics.model || "Real-ESRGAN";
+      const scaleText = metrics.outscale ? ` · ${metrics.outscale}×` : "";
+      const dnText =
+        metrics.denoiseStrength !== undefined && metrics.denoiseStrength !== null
+          ? ` · Denoise ${Number(metrics.denoiseStrength).toFixed(2)}`
+          : "";
+      return metrics.mode === "HYBRID"
+        ? `Kết hợp ${modelLabel}${scaleText}${dnText} → OpenCV`
+        : `${modelLabel}${scaleText}${dnText}`;
+    }
+
+    return "OpenCV (Median → CLAHE → Unsharp)";
+  };
+
+  const appendOpenCvMetricsParts = (parts, before, after) => {
+    if (!before || !after) {
+      return;
+    }
+    if (Number.isFinite(Number(before.sharpness)) && Number.isFinite(Number(after.sharpness))) {
+      parts.push(`Độ sắc nét ${before.sharpness} → ${after.sharpness}`);
+    }
+    if (Number.isFinite(Number(before.noise)) && Number.isFinite(Number(after.noise))) {
+      parts.push(`Nhiễu ${before.noise} → ${after.noise}`);
+    }
+    if (Number.isFinite(Number(before.contrast)) && Number.isFinite(Number(after.contrast))) {
+      parts.push(`Tương phản ${before.contrast} → ${after.contrast}`);
+    }
+  };
+
   const renderMetrics = (metrics) => {
     if (!elements.resultNote) {
+      return;
+    }
+
+    if (metrics?.mode === "HYBRID") {
+      const parts = [
+        `Phương pháp: Kết hợp Real-ESRGAN (${metrics.modelName || metrics.model || "x4plus"}, ${metrics.outscale ?? "—"}×) → OpenCV`
+      ];
+
+      if (metrics.denoiseStrength !== undefined && metrics.denoiseStrength !== null) {
+        parts.push(`Denoise ${Number(metrics.denoiseStrength).toFixed(2)}`);
+      }
+      if (metrics.aiProcessingTimeMs !== undefined) {
+        parts.push(`AI ${durationLabel(metrics.aiProcessingTimeMs)}`);
+      }
+      if (metrics.opencvProcessingTimeMs !== undefined) {
+        parts.push(`OpenCV ${durationLabel(metrics.opencvProcessingTimeMs)}`);
+      }
+      if (Number.isFinite(Number(metrics.vramPeakMb)) && Number(metrics.vramPeakMb) > 0) {
+        parts.push(`VRAM đỉnh ${metrics.vramPeakMb} MB`);
+      }
+
+      const inSize = metrics.inputSize;
+      const midSize = metrics.intermediateSize;
+      const outSize = metrics.outputSize;
+      if (inSize && midSize && outSize) {
+        parts.push(
+          `Kích thước: ${inSize.width}×${inSize.height} → AI ${midSize.width}×${midSize.height} → Cuối ${outSize.width}×${outSize.height}`
+        );
+      }
+
+      if (Array.isArray(metrics.opencvAppliedAlgorithms)) {
+        const appliedNames = metrics.opencvAppliedAlgorithms.map((item) => item.name || item.id);
+        parts.push(`OpenCV đã chạy: ${appliedNames.length ? appliedNames.join(", ") : "Không có"}`);
+      }
+      if (Array.isArray(metrics.opencvSkippedAlgorithms) && metrics.opencvSkippedAlgorithms.length > 0) {
+        const skippedNames = metrics.opencvSkippedAlgorithms.map((item) => item.name || item.id);
+        parts.push(`Đã bỏ qua: ${skippedNames.join(", ")}`);
+      }
+
+      appendOpenCvMetricsParts(parts, metrics.before, metrics.after);
+      elements.resultNote.textContent = `${parts.join(" · ")}.`;
+      return;
+    }
+
+    if (metrics?.mode === "REAL_ESRGAN") {
+      const parts = [
+        `Phương pháp: Real-ESRGAN (${metrics.modelName || metrics.model || "x4plus"})`,
+        `Hệ số phóng ${metrics.outscale ?? "—"}×`
+      ];
+
+      if (metrics.denoiseStrength !== undefined && metrics.denoiseStrength !== null) {
+        parts.push(`Denoise Strength ${Number(metrics.denoiseStrength).toFixed(2)}`);
+      }
+
+      if (metrics.device) {
+        parts.push(`Thiết bị ${metrics.device}`);
+      }
+
+      if (Number.isFinite(Number(metrics.vramPeakMb)) && Number(metrics.vramPeakMb) > 0) {
+        parts.push(`VRAM đỉnh ${metrics.vramPeakMb} MB`);
+      }
+
+      elements.resultNote.textContent = `${parts.join(" · ")}.`;
       return;
     }
 
@@ -171,18 +286,7 @@ function initResult(root) {
     }
 
     const parts = [];
-
-    if (Number.isFinite(Number(before.sharpness)) && Number.isFinite(Number(after.sharpness))) {
-      parts.push(`Độ sắc nét ${before.sharpness} → ${after.sharpness}`);
-    }
-
-    if (Number.isFinite(Number(before.noise)) && Number.isFinite(Number(after.noise))) {
-      parts.push(`Nhiễu ${before.noise} → ${after.noise}`);
-    }
-
-    if (Number.isFinite(Number(before.contrast)) && Number.isFinite(Number(after.contrast))) {
-      parts.push(`Tương phản ${before.contrast} → ${after.contrast}`);
-    }
+    appendOpenCvMetricsParts(parts, before, after);
 
     elements.resultNote.textContent = parts.length
       ? `Chỉ số đo được: ${parts.join(" · ")}.`
@@ -229,10 +333,17 @@ function initResult(root) {
       elements.enhancedImage.alt = `Ảnh cải thiện ${enhanced.filename || ""}`.trim();
     }
 
+    const methodLabel = formatMethodLabel(result);
+
     setText(elements.enhancedName, enhanced.filename || "document-enhanced.png");
+    setText(elements.enhancedMethod, methodLabel);
     setText(elements.enhancedDimensions, dimensionsLabel(enhanced.width, enhanced.height));
     setText(elements.enhancedChannels, enhanced.channels ? `${enhanced.channels} kênh` : "—");
     setText(elements.enhancedBadge, contentTypeLabel(enhanced.contentType, enhanced.filename));
+
+    if (elements.enhancedMethod) {
+      elements.enhancedMethod.title = methodLabel;
+    }
 
     if (elements.enhancedName) {
       elements.enhancedName.title = enhanced.filename || "Ảnh cải thiện";
@@ -246,12 +357,19 @@ function initResult(root) {
     }
 
     const stepCount = Array.isArray(result.steps) ? result.steps.length : 0;
+    const mode = result.metrics?.mode;
+    const modelName = result.metrics?.modelName || result.metrics?.model || "Real-ESRGAN";
+    const outscale = result.metrics?.outscale ?? 2;
 
     setText(
       elements.resultTitle,
-      stepCount > 0
-        ? `Đã hoàn tất ${stepCount} bước xử lý`
-        : "Đã hoàn tất quy trình cải thiện ảnh"
+      mode === "HYBRID"
+        ? `Hoàn tất kết hợp AI · ${modelName} (${outscale}×) → OpenCV`
+        : mode === "REAL_ESRGAN"
+          ? `Hoàn tất xử lý AI · ${modelName} (${outscale}×)`
+          : stepCount > 0
+            ? `Đã hoàn tất ${stepCount} bước xử lý OpenCV`
+            : "Đã hoàn tất quy trình cải thiện ảnh"
     );
     setText(elements.resultTime, durationLabel(result.processingTimeMs));
 
@@ -360,6 +478,14 @@ function initResult(root) {
     setDownloadButtons(false);
 
     if (state.status === STATUS.PROCESSING) {
+      const options = state.processingOptions || {};
+      const isAi = options.mode === "REAL_ESRGAN";
+      setText(
+        elements.processingText,
+        isAi
+          ? `Hệ thống đang chạy Real-ESRGAN (${options.model === "general-x4v3" ? "realesr-general-x4v3" : "RealESRGAN_x4plus"}, ${options.outscale ?? 2}×). Vui lòng chờ trong giây lát.`
+          : "Hệ thống đang chạy OpenCV (Median Filter → CLAHE trên LAB → Unsharp Mask). Vui lòng chờ trong giây lát."
+      );
       setView("processing");
       return;
     }

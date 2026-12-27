@@ -1,6 +1,6 @@
 import { APP_CONFIG } from "../../core/config/app-config.js";
 import { appStore, STATUS } from "../../core/state/app-store.js";
-import { loadFragment, qs } from "../../core/utils/dom-utils.js";
+import { loadFragment, qs, qsa } from "../../core/utils/dom-utils.js";
 import { formatFileSize, getFileExtension, validateImageFile } from "../../core/utils/file-utils.js";
 import { readImageDimensions, revokeObjectUrl } from "../../core/utils/image-utils.js";
 
@@ -14,6 +14,126 @@ export async function mountUpload(root) {
   });
 
   initUpload(root);
+}
+
+const MODE_BADGE_LABELS = Object.freeze({
+  OPENCV: "OpenCV · Mặc định",
+  REAL_ESRGAN: "Real-ESRGAN · AI",
+  HYBRID: "Real-ESRGAN + OpenCV · Kết hợp"
+});
+
+function normalizeMode(rawMode) {
+  return rawMode === "REAL_ESRGAN" || rawMode === "HYBRID" ? rawMode : "OPENCV";
+}
+
+function initModeSelector(root) {
+  const modeRadios = qsa('input[name="processing-mode"]', root);
+  const modeBadge = qs("#mode-active-badge", root);
+  const aiPanel = qs("#ai-options", root);
+  const hybridNote = qs("#hybrid-note", root);
+  const modelSelect = qs("#ai-model", root);
+  const outscaleButtons = qsa("[data-outscale]", root);
+  const tileSelect = qs("#ai-tile", root);
+  const denoiseGroup = qs("#ai-denoise-group", root);
+  const denoiseRange = qs("#ai-denoise", root);
+  const denoiseValue = qs("#ai-denoise-value", root);
+
+  if (!modeRadios.length) {
+    return () => {};
+  }
+
+  modeRadios.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (radio.checked) {
+        appStore.setProcessingOptions({ mode: normalizeMode(radio.value) });
+      }
+    });
+  });
+
+  modelSelect?.addEventListener("change", () => {
+    appStore.setProcessingOptions({ model: modelSelect.value });
+  });
+
+  outscaleButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const outscale = Number(button.dataset.outscale);
+      if ([1, 2, 4].includes(outscale)) {
+        appStore.setProcessingOptions({ outscale });
+      }
+    });
+  });
+
+  tileSelect?.addEventListener("change", () => {
+    const tile = Number(tileSelect.value);
+    if (Number.isInteger(tile) && tile >= 0) {
+      appStore.setProcessingOptions({ tile });
+    }
+  });
+
+  denoiseRange?.addEventListener("input", () => {
+    const value = Number(denoiseRange.value);
+    if (denoiseValue) {
+      denoiseValue.textContent = value.toFixed(2);
+    }
+    appStore.setProcessingOptions({ denoiseStrength: value });
+  });
+
+  return (state) => {
+    const options = state.processingOptions || {};
+    const mode = normalizeMode(options.mode);
+    const usesAi = mode === "REAL_ESRGAN" || mode === "HYBRID";
+    const isGeneral = options.model === "general-x4v3";
+    const processing = state.status === STATUS.PROCESSING;
+
+    modeRadios.forEach((radio) => {
+      const selected = radio.value === mode;
+      radio.checked = selected;
+      radio.disabled = processing;
+      radio.closest(".mode-option")?.classList.toggle("is-selected", selected);
+    });
+
+    if (modeBadge) {
+      modeBadge.textContent = MODE_BADGE_LABELS[mode];
+    }
+
+    if (aiPanel) {
+      aiPanel.hidden = !usesAi;
+    }
+
+    if (hybridNote) {
+      hybridNote.hidden = mode !== "HYBRID";
+    }
+
+    if (modelSelect) {
+      modelSelect.value = isGeneral ? "general-x4v3" : "x4plus";
+      modelSelect.disabled = processing || !usesAi;
+    }
+
+    outscaleButtons.forEach((button) => {
+      const active = Number(button.dataset.outscale) === Number(options.outscale ?? 2);
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+      button.disabled = processing || !usesAi;
+    });
+
+    if (tileSelect) {
+      tileSelect.value = String(options.tile ?? 512);
+      tileSelect.disabled = processing || !usesAi;
+    }
+
+    if (denoiseGroup) {
+      denoiseGroup.hidden = !(usesAi && isGeneral);
+    }
+
+    if (denoiseRange) {
+      const dn = Number(options.denoiseStrength ?? 0.5);
+      denoiseRange.value = String(dn);
+      denoiseRange.disabled = processing || !usesAi || !isGeneral;
+      if (denoiseValue) {
+        denoiseValue.textContent = dn.toFixed(2);
+      }
+    }
+  };
 }
 
 function initUpload(root) {
@@ -31,6 +151,7 @@ function initUpload(root) {
   const validating = qs("#upload-validating", root);
   const errorBox = qs("#upload-error", root);
   const errorMessage = qs("#upload-error-message", root);
+  const syncModeSelector = initModeSelector(root);
 
   if (!dropzone || !input) {
     return;
@@ -214,6 +335,8 @@ function initUpload(root) {
     if (removeButton) {
       removeButton.disabled = disableActions;
     }
+
+    syncModeSelector(state);
   };
 
   dropzone.addEventListener("click", (event) => {

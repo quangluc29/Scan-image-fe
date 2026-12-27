@@ -121,7 +121,7 @@
             <div>
               <h3>Quy trình xử lý ảnh</h3>
             </div>
-            <span class="badge badge--primary">tự động</span>
+            <span class="badge badge--primary" id="processing-badge">OpenCV · Tự động</span>
           </div>
 
           <div class="processing-steps" id="processing-steps">
@@ -159,11 +159,40 @@
             </article>
           </div>
 
+          <div class="processing-steps processing-steps--ai" id="processing-ai-steps" hidden>
+            <article class="step-card">
+              <span class="step-card__number">1</span>
+              <div class="step-card__content">
+                <h4>Kiểm tra &amp; điều phối từ Backend</h4>
+                <p>Spring Boot kiểm tra định dạng JPG/PNG, dung lượng tối đa 10 MB và tham số AI trước khi xử lý.</p>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-card__number">2</span>
+              <div class="step-card__content">
+                <h4 id="processing-ai-title">Real-ESRGAN (x4plus)</h4>
+                <p id="processing-ai-desc">Phục hồi chi tiết &amp; nâng độ phân giải ảnh bằng mạng nơ-ron sâu trên GPU/CPU.</p>
+                <div class="parameter-chips">
+                  <span>Outscale <strong id="processing-ai-outscale">2×</strong></span>
+                  <span>Tile <strong id="processing-ai-tile">512</strong></span>
+                  <span id="processing-ai-denoise-chip" hidden>Denoise <strong id="processing-ai-denoise">0.50</strong></span>
+                </div>
+              </div>
+            </article>
+            <article class="step-card">
+              <span class="step-card__number">3</span>
+              <div class="step-card__content">
+                <h4 id="processing-ai-step3-title">Lưu ảnh PNG &amp; ghi lịch sử</h4>
+                <p id="processing-ai-step3-desc">Backend giải mã ảnh PNG kết quả, lưu giữ nguyên ảnh gốc để đối chiếu và cập nhật lịch sử.</p>
+              </div>
+            </article>
+          </div>
+
           <div class="processing-loader" id="processing-loader" role="status" aria-live="polite" hidden>
             <span class="spinner" aria-hidden="true"></span>
             <div>
-              <p class="processing-loader__title">Đang phân tích và cải thiện ảnh tài liệu...</p>
-              <p class="processing-loader__text">
+              <p class="processing-loader__title" id="processing-loader-title">Đang phân tích và cải thiện ảnh tài liệu...</p>
+              <p class="processing-loader__text" id="processing-loader-text">
                 Hệ thống đang thực hiện Median Filter → CLAHE (LAB) → Unsharp Mask theo chất lượng ảnh.
                 Vui lòng chờ trong giây lát.
               </p>

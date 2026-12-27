@@ -6,13 +6,22 @@ export const STATUS = Object.freeze({
   ERROR: "ERROR"
 });
 
+export const DEFAULT_PROCESSING_OPTIONS = Object.freeze({
+  mode: "OPENCV",
+  model: "x4plus",
+  outscale: 2,
+  tile: 512,
+  denoiseStrength: 0.5
+});
+
 const initialState = Object.freeze({
   status: STATUS.EMPTY,
   selectedFile: null,
   previewUrl: null,
   imageInfo: null,
   result: null,
-  error: null
+  error: null,
+  processingOptions: { ...DEFAULT_PROCESSING_OPTIONS }
 });
 
 let state = { ...initialState };
@@ -55,7 +64,27 @@ export const appStore = {
   },
 
   reset() {
-    this.setState({ ...initialState });
+    this.setState({
+      status: STATUS.EMPTY,
+      selectedFile: null,
+      previewUrl: null,
+      imageInfo: null,
+      result: null,
+      error: null
+    });
+  },
+
+  setProcessingOptions(patch) {
+    if (!patch || typeof patch !== "object") {
+      return state;
+    }
+
+    const nextOptions = {
+      ...state.processingOptions,
+      ...patch
+    };
+
+    return this.setState({ processingOptions: nextOptions });
   },
 
   hasImage() {

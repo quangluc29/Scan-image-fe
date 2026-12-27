@@ -4,13 +4,31 @@ import { downloadBlob } from "../utils/file-utils.js";
 
 export { ApiError, getFriendlyApiError } from "./http.js";
 
-export async function processImage(file, { signal = null } = {}) {
+export async function processImage(file, { signal = null, options = null } = {}) {
   if (!(file instanceof File)) {
     throw new Error("Vui lòng chọn ảnh tài liệu trước khi xử lý.");
   }
 
   const formData = new FormData();
   formData.append("image", file, file.name);
+
+  const mode = ["REAL_ESRGAN", "HYBRID"].includes(options?.mode) ? options.mode : "OPENCV";
+  formData.append("mode", mode);
+
+  if (mode === "REAL_ESRGAN" || mode === "HYBRID") {
+    const model = options?.model === "general-x4v3" ? "general-x4v3" : "x4plus";
+    formData.append("model", model);
+    formData.append("outscale", String(options?.outscale ?? 2));
+    formData.append("tile", String(options?.tile ?? 512));
+
+    if (
+      model === "general-x4v3" &&
+      options?.denoiseStrength !== undefined &&
+      options?.denoiseStrength !== null
+    ) {
+      formData.append("denoiseStrength", String(options.denoiseStrength));
+    }
+  }
 
   return requestData(APP_CONFIG.endpoints.process, {
     method: "POST",
