@@ -66,11 +66,6 @@
       </svg>
       <span id="upload-error-message"></span>
     </div>
-
-    <p class="upload-note">
-      Ảnh được gửi tới Backend tại <strong>localhost:8080</strong>. Ảnh gốc và ảnh kết quả
-      được lưu riêng trong kho lưu trữ để bạn xem lại trong mục <strong>Lịch sử</strong>.
-    </p>
   </div>
 
   <aside class="upload-guide" aria-label="Hướng dẫn chọn ảnh">
