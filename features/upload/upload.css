@@ -274,16 +274,6 @@
   margin-top: 0.08rem;
 }
 
-.upload-note {
-  margin: 0.85rem 0.25rem 0.1rem;
-  font-size: 0.76rem;
-  color: var(--color-text-soft);
-}
-
-.upload-note strong {
-  color: var(--color-text-muted);
-}
-
 .upload-guide {
   padding: 1.5rem;
   background: linear-gradient(180deg, #ffffff, #f8fbff);
